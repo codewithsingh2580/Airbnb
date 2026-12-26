@@ -4,6 +4,7 @@ body {
     flex-direction: column;
     min-height: 100vh;
     overflow-wrap: anywhere;
+    
 }
 main.container {
     flex: 1;
@@ -232,3 +233,89 @@ h1,.price{font-family:Fraunces,Georgia,serif}
 .auth-card .btn{width:100%}
 .f-info{background:#12343b;color:#fff}
 @media (max-width:991px){.price-box{position:static}}
+
+
+
+/* ================================
+   ANIMATED GRADIENT BACKGROUND
+================================ */
+
+body {
+    position: relative;
+    isolation: isolate;
+    background: #f8f9fc;
+}
+
+/* Animated background layer */
+body::before {
+    content: "";
+    position: fixed;
+    inset: -30%;
+    z-index: -1;
+    pointer-events: none;
+
+    background:
+        radial-gradient(
+            circle at 20% 30%,
+            rgba(139, 92, 246, 0.22),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 80% 20%,
+            rgba(6, 182, 212, 0.20),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 50% 80%,
+            rgba(236, 72, 153, 0.17),
+            transparent 35%
+        );
+
+    background-size: 200% 200%;
+    filter: blur(40px);
+
+    animation: animatedGradient 12s ease-in-out infinite alternate;
+}
+
+@keyframes animatedGradient {
+    0% {
+        background-position: 0% 50%;
+        transform: translate(-3%, -2%) rotate(0deg) scale(1);
+    }
+
+    50% {
+        background-position: 100% 50%;
+        transform: translate(3%, 2%) rotate(8deg) scale(1.1);
+    }
+
+    100% {
+        background-position: 50% 100%;
+        transform: translate(-2%, 3%) rotate(-8deg) scale(1.05);
+    }
+}
+
+/* Keep content above background */
+main,
+.container {
+    position: relative;
+}
+
+/* Transparent navbar */
+.navbar {
+    background: rgba(255, 255, 255, 0.72) !important;
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+}
+
+/* Transparent footer */
+.f-info {
+    background: rgba(18, 52, 59, 0.88);
+    backdrop-filter: blur(12px);
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    body::before {
+        animation: none;
+    }
+}
